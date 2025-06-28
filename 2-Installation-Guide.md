@@ -97,4 +97,4 @@ To use the Web Serial API:
 
 For issues or questions, open an issue on GitHub:
 
-[https://github.com/marco-f/PWA-HobbyLASER/issues](https://github.com/marco-f/HobbyLASER/issues)
+[https://github.com/marco-f/HL/issues](https://github.com/marco-f/HL/issues)
