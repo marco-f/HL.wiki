@@ -81,4 +81,6 @@
 - Custom modal (`.alert-box`) for system messages and user confirmation.
 - Includes confirm buttons styled with `btAlert`.
 
+---
 ![](https://github.com/marco-f/HL/blob/main/IMG/SS_1.png)# HobbyLaser UI 
+---
