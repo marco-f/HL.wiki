@@ -1,5 +1,3 @@
-# HobbyLaser UI 
-
 ## 1. Header Bar
 
 - Fixed at the top of the page.
@@ -83,6 +81,4 @@
 - Custom modal (`.alert-box`) for system messages and user confirmation.
 - Includes confirm buttons styled with `btAlert`.
 
-<p align="center">
-  <img src="IMG/SS_1.png" alt="Screenshot 1" width="100%"/>
-</p>
+![](https://github.com/marco-f/HL/blob/main/IMG/SS_1.png)# HobbyLaser UI 
