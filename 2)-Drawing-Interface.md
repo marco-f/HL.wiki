@@ -82,3 +82,7 @@
 
 - Custom modal (`.alert-box`) for system messages and user confirmation.
 - Includes confirm buttons styled with `btAlert`.
+
+<p align="center">
+  <img src="IMG/SS_1.png" alt="Screenshot 1" width="100%"/>
+</p>
