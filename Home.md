@@ -23,7 +23,6 @@ HobbyLaser is designed for:
 
 - **Hobbyists** with GRBL-based CNC/laser machines
 - **Makers** and electronics enthusiasts
-- Anyone looking for a lightweight, browser-based alternative to LaserGRBL or LightBurn
 
 **Not suitable for industrial machines or unsupported firmware (e.g., Marlin, Duet, etc.)**
 
