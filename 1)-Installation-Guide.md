@@ -11,7 +11,7 @@ This guide shows two ways to use **PWA HobbyLaser**:
 
 Try the app instantly without installing anything:
 
-* Open: [PWA HobbyLaser Live Demo](https://marco-f.github.io/HobbyLASER/)
+* Open: [PWA HobbyLaser Live Demo](https://marco-f.github.io/HL/)
 * Use **Google Chrome** or another Chromium-based browser.
 * **Note:** PWA installation is **not available** on the demo.
 
