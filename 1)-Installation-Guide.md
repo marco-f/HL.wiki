@@ -26,7 +26,7 @@ Clone the repository and serve the files from your machine using Node.js or Pyth
 ### 2.1 Clone the repository
 
 ```bash
-git clone https://github.com/marco-f/HobbyLASER.git
+git clone https://github.com/marco-f/HL.git
 cd HobbyLASER
 ```
 
