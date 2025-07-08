@@ -85,13 +85,11 @@ script).
     1. Clears the canvas (`clearCNVS()`)  
     2. Closes the script panel (`TAClose()`)  
     3. Transforms your code via `edtContent()` (wrapping calls like `POLYLINE()` into `SVG()` invocations) 
-       fileciteturn1file0  
     4. Evaluates the processed content, returning path or image objects you can then send to the machine 
-       fileciteturn1file16.
 
 - **Error Logging**:  
   - Any `console.log`, `console.error`, or `console.gcode` calls in your script appear in the bottom console
- panel, complete with timestamps and color-coded tags fileciteturn1file1.
+ panel, complete with timestamps and color-coded tags 
 
 ---
 
