@@ -67,15 +67,13 @@ script).
 - **Raster Images** (`.png`, `.jpg`, `.jpeg`):  
   - Use the `IMAGE(file)` command in your script to load a raster image from the hidden file input.  
   - The file input is triggered by **Ctrl + I** or by calling `document.getElementById('input').click()` 
-    fileciteturn1file17.
 
 - **SVG Vectors** (`.svg`):  
   - Dropping an SVG file onto the canvas or selecting it via **Ctrl + I** parses and normalizes all <path>
- elements, then injects them as a `POLYLINE(PV['p_N'])` call in your code fileciteturn1file17.
+ elements, then injects them as a `POLYLINE(PV['p_N'])` call in your code
 
 - **DXF Vectors** (`.dxf`):  
   - Similarly converted to SVG-like paths and injected as `POLYLINE(...)` into the script buffer 
-    fileciteturn1file17.
 
 ### Executing Your Script
 
@@ -299,8 +297,7 @@ After importing, `img` supports these chainable methods within the script:
 Chaining example:
 
 ```js
-IMAGE(150,1,0,0,0,'')
-i.grayscale().contrast(0.3).threshold(100).dither('atkinson');
+IMAGE(size=100, gamma=0, x=10, y=10, rot=0, flip='').dit()
 ```
 
 ---
@@ -310,9 +307,8 @@ i.grayscale().contrast(0.3).threshold(100).dither('atkinson');
 Convert a processed raster to vector paths for engraving or cutting:
 
 ```js
-// Trace at 0.5 px threshold
-let vec = TRACE(img, threshold=0.5);
-STROKE(vec);
+// Trace at 40 threshold
+IMAGE(size=100, gamma=0, x=10, y=10, rot=0, flip='').vector(40)
 ```
 
 * `TRACE(img, threshold)`: Performs edge detection and path tracing.
@@ -326,10 +322,10 @@ After applying filters or vectorizing, press **Ctrl + Enter** (⌘+Enter) to exe
 
 ```js
 // Full workflow:
-IMAGE(200, 1, 0, 0, '').vector(40)
+IMAGE(200, 1, 0, 0, '').vector(40).gcode()
 ```
 
-> Note: All scripts are written in JavaScript syntax (';' terminal). For a quicker learning curve, see the Examples section of the Cheat Sheet..
+> Note:  For a quicker learning curve, see the Examples section of the Cheat Sheet..
 ````
 
 ```
