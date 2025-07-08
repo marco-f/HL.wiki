@@ -76,7 +76,7 @@
 
 ---
 
-##️ Technologies Used
+## Technologies Used
 
 - **JavaScript (vanilla)**
 - **jQuery** for dynamic DOM handling
