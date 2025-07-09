@@ -32,11 +32,11 @@ HobbyLaser is designed for:
 
 Check out these sections to begin:
 
-- [Installation](./Installation_Guide) – How to install and run HobbyLaser locally
-- [User Interface](./2) Drawing Interface) – Overview of tools, commands, and workflow
-- [G-code & Processing](./G-code-&-Processing) – How to generate and send G-code
-- [Hardware Compatibility](./Hardware-Compatibility) – Supported controllers and firmware settings
-- [Troubleshooting](./Troubleshooting) – Common issues and how to resolve them
+- [Installation_Guide](./Installation_Guide)
+- [Drawing_Interface](./Drawing_Interface)
+- [Getting_Starterd](./Getting_Starterd)
+- [Gcode_Generation](./Gcode_Generation)
+- [Cheat_Sheet](./Cheat_Sheet)
 
 ---
 
