@@ -32,8 +32,8 @@ HobbyLaser is designed for:
 
 Check out these sections to begin:
 
-- [Installation & Startup](./Installation-&-Startup) – How to install and run HobbyLaser locally
-- [User Interface](./User-Interface) – Overview of tools, commands, and workflow
+- [Installation](./1) Installation Guide) – How to install and run HobbyLaser locally
+- [User Interface](./2) Drawing Interface) – Overview of tools, commands, and workflow
 - [G-code & Processing](./G-code-&-Processing) – How to generate and send G-code
 - [Hardware Compatibility](./Hardware-Compatibility) – Supported controllers and firmware settings
 - [Troubleshooting](./Troubleshooting) – Common issues and how to resolve them
