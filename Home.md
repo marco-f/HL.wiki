@@ -34,6 +34,7 @@ Check out these sections to begin:
 
 - [Installation_Guide](./Installation_Guide)
 - [Drawing_Interface](./Drawing_Interface)
+- [2D_Interative_Module](./2D_Interative_Module)
 - [Getting_Started](./Getting_Started)
 - [Gcode_Generation](./Gcode_Generation)
 - [Cheat_Sheet](./Cheat_Sheet)
