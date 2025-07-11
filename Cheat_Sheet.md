@@ -321,40 +321,24 @@ The **TEXT** tool enables the creation of vector-based text using preloaded font
 
 # EXAMPLE:️ Involute Gear, Star, and Path Modules
 
-## Support Functions
-
 ```javascript
 const pi = Math.PI
+function degrees_to_radians(theta){return theta / 180 * pi}
+function polar(r, theta){return [r * Math.sin(theta), r * Math.cos(theta)]}
+function q6(b, s, t, d){return polar(d, s * (iang(b, d) + t))}             
+function iang(r1, r2){return Math.sqrt((r2 / r1) * (r2 / r1) - 1) - Math.acos(r1 / r2)}
+function q7(f, r, b, r2, t, s){return q6(b, s, t, (1 - f) * Math.max(b, r) + f * r2)}
 
-function degrees_to_radians(theta) {
-    return theta / 180 * pi
+function rotate(points_array, angle){    
+        var answer = []
+        for (var i = 0; i < points_array.length; i++){
+                const [x, y] = points_array[i]
+                const xr = x * Math.cos(angle) - y * Math.sin(angle)
+                const yr = y * Math.cos(angle) + x * Math.sin(angle)
+                answer.push([xr, yr])
+        } return answer
 }
 
-function polar(r, theta) {
-    return [r * Math.sin(theta), r * Math.cos(theta)]
-}
-
-function iang(r1, r2) {
-    return Math.sqrt((r2 / r1) ** 2 - 1) - Math.acos(r1 / r2)
-}
-
-function rotate(points_array, angle) {
-    const result = []
-    for (let i = 0; i < points_array.length; i++) {
-        const [x, y] = points_array[i];
-        const xr = x * Math.cos(angle) - y * Math.sin(angle)
-        const yr = y * Math.cos(angle) + x * Math.sin(angle)
-        result.push([xr, yr])
-    }
-    return result
-}
-```
-
----
-
-## Involute Gear Generation
-
-```javascript
 function involuteGear(numberOfTeeth, mmPerTooth, clearance, backlash, pressureAngle){
         var paths = [[]]
         var centerX = 50
@@ -409,30 +393,32 @@ involuteGear(numberOfTeeth, mmPerTooth, clearance, backlash, pressureAngle)
 
 ---
 
-##️ Star Shape Function
+## Star Shape Function
 
 ```javascript
 function star(numberOfPoints, outerRadius, innerRadius) {
-    const paths    = [[]];
-    const centerX  = 30;
-    const centerY  = 30;
+    var paths = [[]];
+    var centerX = 30;
+    var centerY = 30;
 
-    const radii            = [outerRadius, innerRadius];
-    const verticesPerSpike = radii.length;
-    const totalVertices    = numberOfPoints * verticesPerSpike;
+    var distances = [
+        outerRadius,
+        innerRadius
+    ];
+    var verticesPerPoint = distances.length;
+    var numberOfVertices = numberOfPoints * verticesPerPoint;
 
-    for (let i = 0; i < totalVertices; i++) {
-        const angle = (2 * pi * i) / totalVertices;
-        const radius = radii[i % verticesPerSpike];
+    for (var v = 0; v < numberOfVertices; v++) {
+        var angleInRadians = (Math.PI * 2 * v) / numberOfVertices;
+        var radius = distances[v % verticesPerPoint];
 
-        const x = centerX + radius * Math.cos(angle);
-        const y = centerY + radius * Math.sin(angle);
+        var x = centerX + radius * Math.cos(angleInRadians);
+        var y = centerY + radius * Math.sin(angleInRadians);
 
         paths[0].push({ X: x, Y: y });
     }
 
-    // Close the path
-    paths[0].push(paths[0][0]);
+    paths[0].push(paths[0][0]); // Chiudi il percorso
     return use(paths);
 }
 
