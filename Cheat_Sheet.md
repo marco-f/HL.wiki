@@ -395,7 +395,7 @@ function involuteGear(numberOfTeeth, mmPerTooth, clearance, backlash, pressureAn
 // Usage example:
 const numberOfTeeth = 14
 const mmPerTooth    = 5 * pi
-const clearance     = 2;\const backlash  = 2
+const clearance     = 2; const backlash  = 2
 const pressureAngle = degrees_to_radians(30);
 
 involuteGear(numberOfTeeth, mmPerTooth, clearance, backlash, pressureAngle)
