@@ -355,50 +355,56 @@ function rotate(points_array, angle) {
 ## Involute Gear Generation
 
 ```javascript
-function involuteGear(numberOfTeeth, mmPerTooth, clearance, backlash, pressureAngle) {
-    const paths = [[]]
-    const centerX = 50
-    const centerY = 60
+function involuteGear(numberOfTeeth, mmPerTooth, clearance, backlash, pressureAngle){
+        var paths = [[]]
+        var centerX = 50
+        var centerY = 60
 
-    const p = mmPerTooth * numberOfTeeth / pi / 2
-    const c = p + mmPerTooth / pi - clearance
-    const b = p * Math.cos(pressureAngle)
-    const r = p - (c - p) - clearance
-    const t = mmPerTooth / 2 - backlash / 2
-    const k = -iang(b, p) - t / 2 / p
+        var p = mmPerTooth * numberOfTeeth / pi / 2
+        var c = p + mmPerTooth / pi - clearance
+        var b = p * Math.cos(pressureAngle)
+        var r = p - (c - p) - clearance
+        var t = mmPerTooth / 2 - backlash / 2
+        var k = -iang(b, p) - t / 2 / p
 
-    const points = [
-        polar(r, -pi / numberOfTeeth),
-        polar(r, r < b ? k : -pi / numberOfTeeth),
-        q7(0/5, r, b, c, k,  1), q7(1/5, r, b, c, k,  1),
-        q7(2/5, r, b, c, k,  1), q7(3/5, r, b, c, k,  1),
-        q7(4/5, r, b, c, k,  1), q7(5/5, r, b, c, k,  1),
-        q7(5/5, r, b, c, k, -1), q7(4/5, r, b, c, k, -1),
-        q7(3/5, r, b, c, k, -1), q7(2/5, r, b, c, k, -1),
-        q7(1/5, r, b, c, k, -1), q7(0/5, r, b, c, k, -1),
-        polar(r, r < b ? -k : pi / numberOfTeeth),
-        polar(r, pi / numberOfTeeth)
-    ]
+        var points = [
+                polar(r, -3.142 / numberOfTeeth), 
+                polar(r, r < b ? k : -pi / numberOfTeeth),
+                q7(0 / 5, r, b, c, k, 1), 
+                q7(1 / 5, r, b, c, k, 1), 
+                q7(2 / 5, r, b, c, k, 1), 
+                q7(3 / 5, r, b, c, k, 1), 
+                q7(4 / 5, r, b, c, k, 1), 
+                q7(5 / 5, r, b, c, k, 1),
+                q7(5 / 5, r, b, c, k, -1), 
+                q7(4 / 5, r, b, c, k, -1), 
+                q7(3 / 5, r, b, c, k, -1), 
+                q7(2 / 5, r, b, c, k, -1), 
+                q7(1 / 5, r, b, c, k, -1), 
+                q7(0 / 5, r, b, c, k, -1),
+                polar(r, r < b ? -k : pi / numberOfTeeth), 
+                polar(r, 3.142 / numberOfTeeth)
+        ]
 
-    for (let i = 0; i < numberOfTeeth; i++) {
-        const rotatedPoints = rotate(points, -i * 2 * pi / numberOfTeeth)
-        for (const [x, y] of rotatedPoints) {
-            const drawPosX = centerX + x
-            const drawPosY = centerY + y
-            paths[0].push({ X: drawPosX, Y: drawPosY })
-        }
-    }
-
-    return use(paths)
+        for(var i = 0; i < numberOfTeeth; i++) {
+                const rotatedPoints = rotate(points, -i * 2 * pi / numberOfTeeth)
+                for (const point of rotatedPoints) {
+                        const [x, y] = point
+                        const drawPosX = centerX + x
+                        const drawPosY = centerY + y
+                        paths[0].push({ X: drawPosX, Y: drawPosY })
+                }
+        } return use(paths)
 }
 
-// Usage example:
-const numberOfTeeth = 14
-const mmPerTooth    = 5 * pi
-const clearance     = 2; const backlash  = 2
-const pressureAngle = degrees_to_radians(30);
+var numberOfTeeth = 14
+var mmPerTooth = 5 * pi 
+var clearance = 2
+var backlash = 2
+var pressureAngle = degrees_to_radians(30)
 
 involuteGear(numberOfTeeth, mmPerTooth, clearance, backlash, pressureAngle)
+
 ```
 
 ---
