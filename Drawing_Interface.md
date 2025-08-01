@@ -169,19 +169,19 @@ While connected to the GRBL board, you can move the machine manually using these
 Steps and feed rates can be customized dynamically:
 
 | Shortcut                  | Action                                | Example                    |
-|--------------------------|----------------------------------------|----------------------------|
-| Ctrl + ↑ ↓ ← →           | Jog on X/Y axis (slow step)            | `Ctrl + ↑`                 |
-| Ctrl + Shift + ↑ ↓ ← →   | Jog on X/Y axis (fast step)            | `Ctrl + Shift + →`         |
-| Ctrl + PageUp / PageDown | Jog on Z axis (slow step)              | `Ctrl + PageDown`          |
+|---------------------------|---------------------------------------|----------------------------|
+| Ctrl + ↑ ↓ ← →            | Jog on X/Y axis (slow step)            | `Ctrl + ↑`                 |
+| Ctrl + Shift + ↑ ↓ ← →    | Jog on X/Y axis (fast step)            | `Ctrl + Shift + →`         |
+| Ctrl + PageUp / PageDown  | Jog on Z axis (slow step)              | `Ctrl + PageDown`          |
 | Ctrl + Shift + PageUp / PageDown | Jog on Z axis (fast step)      | `Ctrl + Shift + PageUp`    |
-| Shift + F / G / R        | Feed override: + / - / reset           | `Shift + G`                |
-| Shift + S / D / X        | Spindle override: + / - / reset        | `Shift + D`                |
-| Shift + Z / A / Q        | Rapid override: + / - / reset          | `Shift + A`                |
-| Ctrl + Alt + F + [0–9]   | Set fast step (1–9)                    | `Ctrl + Alt + F + 5`       |
-| Ctrl + Alt + D + [0–9]   | Set default step (1–9)                 | `Ctrl + Alt + D + 2`       |
-| Ctrl + Alt + X + [0–9]   | Set XY feed rate (×100)               | `Ctrl + Alt + X + 8 → 800` |
-| Ctrl + Alt + Z + [0–9]   | Set Z feed rate (×100)                | `Ctrl + Alt + Z + 4 → 400` |
-| Ctrl + Esc               | Emergency stop (soft reset)            | `Ctrl + Esc`               |
+| Shift + F / G / R         | Feed override: + / - / reset           | `Shift + G`                |
+| Shift + S / D / X         | Spindle override: + / - / reset        | `Shift + D`                |
+| Shift + Z / A / Q         | Rapid override: + / - / reset          | `Shift + A`                |
+| Ctrl + Alt + F + [0–9]    | Set fast step (1–9)                    | `Ctrl + Alt + F + 5`       |
+| Ctrl + Alt + D + [0–9]    | Set default step (1–9)                 | `Ctrl + Alt + D + 2`       |
+| Ctrl + Alt + X + [0–9]    | Set XY feed rate (×100)               | `Ctrl + Alt + X + 8 → 800` |
+| Ctrl + Alt + Z + [0–9]    | Set Z feed rate (×100)                | `Ctrl + Alt + Z + 4 → 400` |
+| Ctrl + Esc                | Emergency stop (soft reset)            | `Ctrl + Esc`               |
 
 Each shortcut allows precise control over positioning and speed, especially useful during material setup or manual alignment.
 
