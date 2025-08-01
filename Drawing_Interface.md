@@ -1,163 +1,163 @@
 # HobbyLaser – UI Overview
 
-Questa pagina documenta le aree funzionali dell'interfaccia utente (UI) della web app **HobbyLaser**, fornendo una panoramica completa degli strumenti disponibili, delle loro funzioni e dell'organizzazione dello spazio di lavoro.
+This page documents the functional areas of the **HobbyLaser** web app user interface (UI), providing a comprehensive overview of the available tools, their functions, and workspace organization.
 
 ## 1. Header Bar
 
-- Fissa nella parte superiore.
-- Altezza: **40px**.
-- Elementi:
+- Fixed at the top.
+- Height: **40px**.
+- Elements:
   - Logo.
-  - Pulsanti:
-    - `Refresh`: ricarica la pagina (`window.location.reload(true)`).
-    - `UG`: visualizza questo wiki
-  - Input file (nascosto): `<input type="file">`.
-  - Barra di avanzamento mostrata sotto il bordo inferiore.
+  - Buttons:
+    - `Refresh`: reloads the page (`window.location.reload(true)`).
+    - `UG`: opens this wiki
+  - File input (hidden): `<input type="file">`.
+  - Progress bar shown just below the bottom edge.
 
 ---
 
 ## 2. Main Drawing Area
 
-- **Canvas a schermo intero**, posizionato sotto l'header.
-- È la superficie di disegno principale per vettori, immagini raster e toolpath.
+- **Fullscreen canvas**, placed below the header.
+- This is the main drawing surface for vectors, raster images, and toolpaths.
 
 ---
 
 ## 3. Rulers and Modular Grid
 
-- **Righelli graduati in mm** lungo i bordi superiore e sinistro.
-- **Griglia modulare** personalizzabile in passo e spessore.
-- Supporta **snap-to-grid** per un preciso posizionamento degli oggetti.
+- **Rulers graduated in mm** along the top and left edges.
+- **Modular grid** customizable in spacing and thickness.
+- Supports **snap-to-grid** for precise object placement.
 
 ---
 
 ## 4. Dynamic Guides
 
-- Guide regolabili create cliccando l’intersezione dei righelli.
-- Trascinabili dinamicamente dal nodo comune.
-- Utili per segmentare l’area di lavoro o allineare elementi.
+- Adjustable guides created by clicking the intersection of rulers.
+- Dynamically draggable from the shared origin.
+- Useful for segmenting the workspace or aligning elements.
 
 ---
 
 ## 5. Configurable Work Area
 
-- L’area di lavoro parte dalla coordinata **0/0**.
-- Ridimensionabile trascinando la maniglia all’intersezione dei righelli.
-- Le nuove dimensioni vengono trasmesse al controller GRBL.
+- The workspace starts from coordinate **0/0**.
+- Resizable by dragging the handle at the rulers' intersection.
+- New dimensions are sent to the GRBL controller.
 
 ---
 
 ## 6. Raster Image Tools
 
-- Importazione diretta di immagini **PNG/JPG** nel canvas.
-- Manipolazioni disponibili:
-  - Ridimensionamento, rotazione, flip, gamma, spostamento.
-  - Filtri via script: dithering, halftone, ritaglio.
-- Conversione **bitmap → vettoriale** tramite `potrace.js`.
+- Direct import of **PNG/JPG** images onto the canvas.
+- Available manipulations:
+  - Resize, rotate, flip, gamma correction, move.
+  - Script-based filters: dithering, halftone, crop.
+- **Bitmap → vector** conversion via `potrace.js`.
 
 ---
 
 ## 7. Scripting Area (Editor Panel)
 
-- Pannello scorrevole laterale (nascosto di default).
-- Utilizza **Ace Editor**.
-- Funzionalità:
-  - Evidenziazione sintassi JavaScript.
-  - API per creare forme, trasformazioni, boolean operations.
-  - Tasti rapidi per disegno di forme (polilinea, poligoni, ecc.).
-  - Ridimensionabile orizzontalmente.
+- Slide-out side panel (hidden by default).
+- Uses **Ace Editor**.
+- Features:
+  - JavaScript syntax highlighting.
+  - API to create shapes, transformations, boolean operations.
+  - Shortcuts for drawing shapes (polyline, polygons, etc.).
+  - Horizontally resizable.
 
 ---
 
 ## 8. Console Log Area
 
-- Pannello fisso in basso (**altezza: 80px**, ridimensionabile).
-- Visualizza messaggi in tempo reale:
-  - Stato, errori, conferme.
-  - Ogni riga è **timestampata**.
-- Buffer massimo: **200 righe**.
+- Fixed panel at the bottom (**height: 80px**, resizable).
+- Displays real-time messages:
+  - Status, errors, confirmations.
+  - Each line is **timestamped**.
+- Max buffer: **200 lines**.
 
 ---
 
 ## 9. Console Bottom Bar
 
-- Barra aggiuntiva fissa **sotto il pannello di log**.
-- Mostra:
-  - Posizione mouse e cursore.
-  - Dimensioni dell’area di lavoro.
-  - Contatore FPS.
-- Pulsanti:
-  - `Clear Log`: pulisce l’output.
-  - `OpenTA`: apre l’editor.
+- Additional fixed bar **below the log panel**.
+- Displays:
+  - Mouse and cursor position.
+  - Work area dimensions.
+  - FPS counter.
+- Buttons:
+  - `Clear Log`: clears the output.
+  - `OpenTA`: opens the editor.
 
 ---
 
 ## 10. GCode Generator Modal
 
-- Finestra modale per configurazione del G-code.
-- Modalità:
+- Modal window for G-code configuration.
+- Modes:
   - **Cutter**
   - **Engrave**
-- Parametri configurabili:
-  - Potenza (min/max)
-  - Velocità spostamento/incisione
-  - Numero di passate
-  - Offset Z
-  - Impostazioni raster engraving
-  - Nome file output
-- Pulsanti:
-  - `Create`: genera anteprima G-code.
-  - `Download`: salva file.
-  - Opzioni extra: Air Assist.
+- Configurable parameters:
+  - Power (min/max)
+  - Travel/engraving speed
+  - Number of passes
+  - Z offset
+  - Raster engraving options
+  - Output file name
+- Buttons:
+  - `Create`: generates G-code preview.
+  - `Download`: saves file.
+  - Extra options: Air Assist.
 
 ---
 
 ## 11. GCode Viewer & GRBL Controls
 
-- Finestra modale per la visualizzazione del G-code e controllo macchina via GRBL.
-- Interfaccia suddivisa in **tre pannelli principali**:
+- Modal window for G-code visualization and machine control via GRBL.
+- Interface divided into **three main panels**:
 
-### 🔹 Pannello Sinistro – Controllo GRBL
+### 🔹 Left Panel – GRBL Control
 
-- Dedicato al controllo della macchina CNC/laser.
-- Tutti i pulsanti e shortcut sono inizialmente disattivati.
-- Alla pressione di `Connect`:
-  - Il browser richiede l'accesso alla **porta seriale** (Web Serial API).
-  - È necessario il **consenso esplicito dell'utente**.
-  - Dopo la connessione, diventano attivi tutti i comandi di movimento.
-- Il pulsante `GRBL Settings`:
-  - Apre una finestra modale per modificare i parametri (es. `$100`, `$110`, ecc.).
-  - Premendo una seconda volta, le modifiche vengono inviate al controller.
-  - L'interfaccia torna quindi alla modalità anteprima.
-- Baud rate predefinito: **115200**.
-  - Se GRBL dovesse cambiare il valore in futuro, la PWA si adatta automaticamente.
+- Dedicated to CNC/laser machine control.
+- All buttons and shortcuts are initially disabled.
+- On `Connect`:
+  - The browser requests access to the **serial port** (Web Serial API).
+  - **User confirmation is required**.
+  - Once connected, all motion controls become active.
+- The `GRBL Settings` button:
+  - Opens a modal window with editable parameters (e.g. `$100`, `$110`, etc.).
+  - On second click, the changes are sent to the controller.
+  - The interface then returns to preview mode.
+- Default baud rate: **115200**.
+  - If GRBL changes this in the future, the PWA will automatically adapt.
 
-### 🔹 Pannello Centrale – Visualizzatore 3D
+### 🔹 Center Panel – 3D Viewer
 
-- Visualizzazione tridimensionale interattiva del percorso utensile, basata su **three.js**.
-- Quando un job viene generato:
-  - Viene mostrata una **preview statica** dell'intero toolpath (G-code completo).
-- Durante l'esecuzione:
-  - La preview statica viene **rimossa**.
-  - Il percorso viene **ricostruito dinamicamente** in tempo reale, **segmento per segmento**.
-  - Permette di seguire visivamente l’avanzamento effettivo del lavoro.
+- Interactive 3D visualization of the toolpath using **three.js**.
+- When a job is generated:
+  - A **static preview** of the full toolpath (from G-code) is displayed.
+- During execution:
+  - The static preview is **cleared**.
+  - The path is **reconstructed dynamically**, segment by segment, in real time.
+  - Allows following the actual execution visually on screen.
 
-### 🔹 Pannello Destro – Stato GRBL
+### 🔹 Right Panel – GRBL Status
 
-- Visualizza in tempo reale lo **stato operativo del controller GRBL**:
-  - Stati: `Idle`, `Run`, `Hold`, ecc.
-  - Comandi eseguiti.
-  - **Stima della durata** del lavoro corrente.
+- Displays real-time **status updates from the GRBL controller**:
+  - States: `Idle`, `Run`, `Hold`, etc.
+  - Executed commands.
+  - **Estimated job duration**.
 
 ---
 
-### Controlli disponibili
+### Available Controls
 
-- `connect`: apre la porta seriale e stabilisce la connessione.
-- `send`: invia il G-code con controllo di flusso.
-- `pause / Resume`: sospende o riprende l’esecuzione.
-- `stop`: ferma immediatamente il lavoro (emergenza).
-- `setGRBL`: apre/chiude l'area di settaggio GRBL.
+- `connect`: opens the serial port and establishes connection.
+- `send`: streams G-code with flow control.
+- `pause / resume`: suspends or resumes execution.
+- `stop`: immediately halts the job (emergency).
+- `setGRBL`: toggles the GRBL settings panel.
 
 ---
 
@@ -187,9 +187,9 @@ Each shortcut allows precise control over positioning and speed, especially usef
 
 ## 13. Alert Dialogs
 
-- Modali personalizzati (`.alert-box`) per messaggi di sistema.
-- Contengono pulsanti di conferma (`btAlert`).
-- Usati per notifiche, conferme o errori critici.
+- Custom modals (`.alert-box`) for system messages.
+- Include confirmation buttons (`btAlert`).
+- Used for notifications, confirmations, or critical errors.
 
 ---
 
@@ -199,9 +199,8 @@ Each shortcut allows precise control over positioning and speed, especially usef
 
 ---
 
-## 📌 Note
+## 📌 Notes
 
-- Tutte le funzioni sono accessibili via browser, senza necessità di installazione.
-- L’interfaccia supporta input via mouse, tastiera e script.
-- Compatibile con controller GRBL.
-
+- All functions are accessible via browser, no installation required.
+- Interface supports mouse, keyboard, and scripting input.
+- Compatible with GRBL controllers.
