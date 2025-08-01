@@ -5,7 +5,7 @@ This page documents the functional areas of the **HobbyLaser** web app user inte
 ## 1. Header Bar
 
 - Fixed at the top.
-- Height: **40px**.
+- Height: **60px**.
 - Elements:
   - Logo.
   - Buttons:
