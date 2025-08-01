@@ -141,7 +141,7 @@ IMAGE(size=100, gamma=0, x=10, y=10, rot=0, flip='')
 
 ---
 
-###️ Raster Tools
+### Raster Tools
 
 Once an image is loaded with `IMAGE(...)`, you can access various tools via `imageController` to modify or vectorize it:
 
@@ -196,7 +196,7 @@ IMAGE(size=60, gamma=0.3, x=5, y=5).dit().vector(40)
   - **`.svg` files** (only absolute `path` commands are parsed) and injected as `POLYLINE(...)` entries.
   - **`.dxf` files**, which are converted to SVG-like paths and injected as `POLYLINE(...)` entries.
 
-###️ Interactive Tool: POLYLINE
+### Interactive Tool: POLYLINE
 
 The **POLYLINE** tool allows users to **draw and edit** an SVG path directly on the canvas. It is designed for creating freeform or geometric shapes composed of straight segments or curves, using both mouse and keyboard input.
 
