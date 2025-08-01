@@ -161,6 +161,8 @@ This page documents the functional areas of the **HobbyLaser** web app user inte
 
 ---
 
+````markdown
+
 ## 12. Jog Controls & Shortcuts
 
 While connected to the GRBL board, you can move the machine manually using these keyboard shortcuts.  
@@ -183,6 +185,7 @@ Steps and feed rates can be customized dynamically:
 
 Each shortcut allows precise control over positioning and speed, especially useful during material setup or manual alignment.
 
+````
 ---
 
 ## 13. Alert Dialogs
