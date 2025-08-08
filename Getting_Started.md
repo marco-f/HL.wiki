@@ -122,22 +122,17 @@ The `POLYLINE()` command lets you draw point-to-point or curved paths using mous
   - This invokes `runSCRIPT()`, causing the new `POLYLINE(PV['p_<n>'])` to be evaluated and rendered on the 
 canvas.
 
-- **Undo/Redo While Drawing**:  
-  | Shortcut    | Action                        |  
-  |-------------|-------------------------------| 
-  | `Ctrl + Z`  | Undo last vertex or curve     |  
-  | `Ctrl + Y`  | Redo last undone vertex/curve |
 
 - **Editing Shortcuts** (after closing the path):  
-  | Key | Action                                                         |
-  |-----|----------------------------------------------------------------|
-  | `e` | **Leave** interactive mode and auto-insert `addPOLYLINE()`     |
-  | `c` | **Clear** current path (reset vertices and history)            |
-  | `u` | **Undo** last edit in path history                             |
-  | `r` | **Redo** last undone edit in path history                      |
-  | `a` | **AddPOINT**: duplicate the selected point                     |
-  | `d` | **DelPOINT**: delete the selected point with smart merge rules |
-  | `q` | **QuadToCubic**: convert a quadratic point to cubic (`C` type) |  
+  | Key       | Action                                                         |
+  |-----------|----------------------------------------------------------------|
+  | shift `e` | **Leave** interactive mode and auto-insert `addPOLYLINE()`     |
+  | shift `c` | **Clear** current path (reset vertices and history)            |
+  | shift `u` | **Undo** last edit in path history                             |
+  | shift `r` | **Redo** last undone edit in path history                      |
+  | shift `a` | **AddPOINT**: duplicate the selected point                     |
+  | shift `d` | **DelPOINT**: delete the selected point with smart merge rules |
+  | shift `q` | **QuadToCubic**: convert a quadratic point to cubic (`C` type) |  
 
 ### POLYGON
 
