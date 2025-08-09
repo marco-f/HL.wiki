@@ -1,24 +1,3 @@
-## File Importing via Drag & Drop
-
-The editor supports drag-and-drop file importing directly into the canvas. Users can drop supported files anywhere over the drawing area to trigger contextual actions.
-
-### Supported File Types and Behaviors
-
-| File Type            | Behavior                                                                       |
-|----------------------|--------------------------------------------------------------------------------|
-| `.png`, `.jpg`, `.jpeg` | Loaded as raster image, inserted via `IMAGE(...)`                           |
-| `.svg`               | Parsed to extract `path` data and injected as `POLYLINE(...)`                  |
-| `.dxf`               | Converted into path format via internal helper and injected as `POLYLINE(...)` |
-| `.gcode`, `.nc`      | GCode parsed and streamed to the backend processor                             |
-
-> Notes:
-> - Drag-over adds a visual highlight on the canvas.
-> - All imported content is inserted at a default size and position unless modified in the editor.
-> - Raster images are automatically assigned `IMAGE(size=100, gamma=0, x=10, y=10, flip='')` and are ready for `.gcode()` export.
-> - SVG paths are normalized and merged prior to injection to ensure clean conversion.
-
-
-
 ## Keyboard Shortcuts
 
 ### General Shortcuts
