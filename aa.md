@@ -1,54 +1,55 @@
 
+
 # HobbyLaser Cheat Sheet
 
 ---
 ````markdown
 ## General Shortcuts
 
-| Shortcut          | Action                                      |
-|-------------------|---------------------------------------------|
-| `Ctrl + Delete`   | Clear canvas and remove loaded images       |
-| `Ctrl + I`        | Open file input dialog (import files)       |
-| `Ctrl + +`        | Zoom in (decrease zoom level)                |
-| `Ctrl + -`        | Zoom out (increase zoom level)               |
-| `Ctrl + R`        | Reset zoom to 100%                           |
-| `Ctrl + M`        | Reset camera position (3D view)             |
-| `Ctrl + G`        | Remove all interactive guides from canvas   |
+| Shortcut          | Action                                            |
+|-------------------|---------------------------------------------------|
+| `Ctrl + Delete`   | Clear canvas and remove loaded images             |
+| `Ctrl + I`        | Open file input dialog (import files)             |
+| `Ctrl + +`        | Zoom in (decrease zoom level)                     |
+| `Ctrl + -`        | Zoom out (increase zoom level)                    |
+| `Ctrl + R`        | Reset zoom to 100%                                |
+| `Ctrl + M`        | Reset camera position (3D view)                   |
+| `Ctrl + G`        | Remove all interactive guides from canvas         |
 
 ---
 
 ## Import File Formats (via `Ctrl + I`)
 
-| Extension   | Usage                         |
-|-------------|-------------------------------|
-| `.png`, `.jpg`, `.jpeg` | Raster images (`IMAGE()` command)       |
-| `.svg`      | Parsed as vector `POLYLINE(...)`         |
-| `.dxf`      | Converted to SVG-like `POLYLINE(...)`    |
-| `.gcode`, `.nc` | Processed and streamed directly         |
+| Extension       | Usage                                                |
+|-----------------|------------------------------------------------------|
+| `.png`, `.jpg`  | Raster images (`IMAGE()` command)                    |
+| `.svg`          | Parsed as vector `POLYLINE(...)`                     |
+| `.dxf`          | Converted to SVG-like `POLYLINE(...)`                |
+| `.gcode`, `.nc` | Processed and streamed directly                      |
 
 ---
 
 ## Drawing Tools Shortcuts
 
-| Shortcut          | Action                                   |
-|-------------------|------------------------------------------|
-| `Alt + A`         | Activate Polyline drawing mode           |
-| `Alt + S`         | Insert default polygon (20 sides)        |
-| `Alt + D`         | Insert default text ('roboto_b', size 24)|
+| Shortcut          | Action                                             |
+|-------------------|----------------------------------------------------|
+| `Alt + A`         | Activate Polyline drawing mode                     |
+| `Alt + S`         | Insert default polygon (20 sides)                  |
+| `Alt + D`         | Insert default text ('roboto_b', size 24)          |
 
 ---
 
 ## Polyline Mode Controls
 
-| Shortcut          | Action                                         |
-|-------------------|------------------------------------------------|
+| Shortcut          | Action                                             |
+|-------------------|----------------------------------------------------|
 | `Shift + E`       | Exit interactive mode, auto-insert `addPOLYLINE()` |
-| `Shift + C`       | Clear current path                              |
-| `Shift + U`       | Undo last edit                                 |
-| `Shift + R`       | Redo last undone edit                          |
-| `Shift + A`       | Duplicate selected point                       |
-| `Shift + D`       | Delete selected point (smart merge)            |
-| `Shift + Q`       | Convert quadratic point to cubic (`C` type)   |
+| `Shift + C`       | Clear current path                                 |
+| `Shift + U`       | Undo last edit                                     |
+| `Shift + R`       | Redo last undone edit                              |
+| `Shift + A`       | Duplicate selected point                           |
+| `Shift + D`       | Delete selected point (smart merge)                |
+| `Shift + Q`       | Convert quadratic point to cubic (`C` type)        |
 
 ---
 
@@ -105,7 +106,7 @@ TEXT('roboto_b', 48, 30, 30, 'hello')
 | Function               | Description                                      |
 |------------------------|--------------------------------------------------|
 | `translate(dx, dy)`    | Move path by dx, dy                              |
-| `rotate(angle)`        | Rotate path by angle (radians) around `[cx, cy]` or origin |
+| `rotate(angle)`        | Rotate path by angle (radians) around `[cx, cy]` |
 | `scale(sx, sy)`        | Scale path relative to `[cx, cy]`                |
 | `mirror(axis)`         | Mirror path across `'x'`, `'y'`, or `'xy'`       |
 | `skew(axis, angle)`    | Skew path along `'X'` or `'Y'` axis by angle     |
@@ -116,13 +117,13 @@ TEXT('roboto_b', 48, 30, 30, 'hello')
 
 ## Boolean Path Operations
 
-| Function                  | Description                                |
-|---------------------------|--------------------------------------------|
-| `union(pathA, pathB, ...)`| Merge paths into one shape                 |
-| `intersection(pathA, pathB)` | Extract overlapping region               |
-| `difference(pathA, pathB)` | Subtract pathB from pathA                  |
-| `xor(pathA, pathB)`       | Symmetric difference of paths              |
-| `cente(pathA, pathB, ...)`| Center pathA relative to pathB              |
+| Function                     | Description                                |
+|------------------------------|--------------------------------------------|
+| `union(pathA, pathB, ...)`   | Merge paths into one shape                 |
+| `intersection(pathA, pathB)` | Extract overlapping region                 |
+| `difference(pathA, pathB)`   | Subtract pathB from pathA                  |
+| `xor(pathA, pathB)`          | Symmetric difference of paths              |
+| `cente(pathA, pathB, ...)`  | Center pathA relative to pathB              |
 
 Example:
 
@@ -145,12 +146,12 @@ IMAGE(size=200, gamma=0, x=50, y=50, rot=0, flip='')
 
 ### Image Methods (chainable):
 
-| Method            | Description                    | Example           |
-|-------------------|-------------------------------|-------------------|
-| `.vector(level)`  | Binarize at threshold level (0-255) | `.vector(35)`     |
+| Method            | Description                              | Example           |
+|-------------------|------------------------------------------|-------------------|
+| `.vector(level)`  | Binarize at threshold level (0-255)      | `.vector(35)`     |
 | `.dit(method)`    | Apply dithering (e.g., 'floyd atkinson') | `.dit()`          |
-| `.half(method)`   | Apply halftone mode            | `.half()`          |
-| `.cutter()`       | Crop to resizable rectangle    | `.cutter()`        |
+| `.half(method)`   | Apply halftone mode                      | `.half()`         |
+| `.cutter()`       | Crop to resizable rectangle              | `.cutter()`       |
 
 Example chain:
 
