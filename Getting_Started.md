@@ -138,7 +138,7 @@ The `POLYGON(sides, [centerX, centerY], radius)` helper creates regular polygons
 shortcut.
 
 - **Activate**:  
-  - Press `Alt + S` to insert a default 20-sided polygon of radius 50 at canvas center.  
+  - Press `Alt + S` to insert a default 20-sided polygon of radius 50 at canvas origin.  
 
 - **Parameters**:  
   | Parameter    | Type     | Default       | Description                                 |
@@ -149,8 +149,8 @@ shortcut.
 
 - **Example**:  
   ```js
-  // Create a 6-sided hexagon of radius 100
-  POLYGON(6, 100, 50, 50, 30)
+  // Create a 6-sided hexagon of radius 30
+  POLYGON(6, 50, 50, 30)
   ```
 
 ### TEXT
