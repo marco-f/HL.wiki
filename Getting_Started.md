@@ -101,14 +101,12 @@ The `POLYLINE()` command lets you draw point-to-point or curved paths using mous
 
 - **Activate**:  
   - Press `Alt + A` to enter Polyline mode.  
-  - Or call `POLYLINE()` in your script to start interactive drawing.
 
 - **Mouse Controls**:  
   1. **First click**: creates the first vertex.  
   2. **Second click**: completes the first straight segment.  
   3. **Subsequent clicks**: each click adds another straight segment.  
   4. **Click-and-drag**: creates a Bézier curve segment from the last vertex.  
-  5. **Right-click**: closes the path, automatically joining the last vertex back to the first.
 
 - **Script Injection**:  
   - When you close the path (right-click), the editor buffer is updated with a line like  
