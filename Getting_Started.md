@@ -2,15 +2,15 @@
 
 ### General Shortcuts
 
-| Shortcut             | Action                                       |
-|----------------------|----------------------------------------------|
-| `Ctrl + Delete`      | Clear the canvas and remove any loaded image |
-| `Ctrl + I`           | Open the file input dialog for importing     |
-| `Ctrl + +`           | Zoom in (decrease zoom level)                |
-| `Ctrl + -`           | Zoom out (increase zoom level)               |
-| `Ctrl + R`           | Reset zoom to 100%                           |
-| `Ctrl + M`           | Reset the camera position (3D view)          |
-| `Ctrl + G`           | Remove all interactive guides from canvas    |
+  | Shortcut             | Action                                                         |
+  |----------------------|----------------------------------------------------------------|
+  | `Ctrl + Delete`      | Clear the canvas and remove any loaded image                   |
+  | `Ctrl + I`           | Open the file input dialog for importing                       |
+  | `Ctrl + +`           | Zoom in (decrease zoom level)                                  |
+  | `Ctrl + -`           | Zoom out (increase zoom level)                                 |
+  | `Ctrl + R`           | Reset zoom to 100%                                             |
+  | `Ctrl + M`           | Reset the camera position (3D view)                            |
+  | `Ctrl + G`           | Remove all interactive guides from canvas                      |
 
 > `Ctrl + I` triggers a hidden file input, allowing users to import external files into the editor. Supported formats include:
 > - `.png`, `.jpg`, `.jpeg`: loaded as raster images via `IMAGE()` command
@@ -22,11 +22,11 @@
 
 ### Drawing Tools
 
-| Shortcut             | Tool/Action                                  |
-|----------------------|----------------------------------------------|
-| `Alt + A`            | Activate Polyline drawing mode               |
-| `Alt + S`            | Insert a default polygon (20 segments)       |
-| `Alt + D`            | Insert default text using 'roboto_b' font    |
+  | Shortcut             | Tool/Action                                                    |
+  |----------------------|----------------------------------------------------------------|
+  | `Alt + A`            | Activate Polyline drawing mode                                 |
+  | `Alt + S`            | Insert a default polygon (20 segments)                         |
+  | `Alt + D`            | Insert default text using 'roboto_b' font                      |
 
 ---
 
@@ -124,15 +124,15 @@ canvas.
 
 
 - **Editing Shortcuts**:  
-  | Key       | Action                                                         |
-  |-----------|----------------------------------------------------------------|
-  | shift `e` | **Leave** interactive mode and auto-insert `addPOLYLINE()`     |
-  | shift `c` | **Clear** current path (reset vertices and history)            |
-  | shift `u` | **Undo** last edit in path history                             |
-  | shift `r` | **Redo** last undone edit in path history                      |
-  | shift `a` | **AddPOINT**: duplicate the selected point                     |
-  | shift `d` | **DelPOINT**: delete the selected point with smart merge rules |
-  | shift `q` | **QuadToCubic**: convert a quadratic point to cubic (`C` type) |  
+  | Shortcut             | Action                                                         |
+  |----------------------|----------------------------------------------------------------|
+  | `shift + e`          | **Leave** interactive mode and auto-insert `addPOLYLINE()`     |
+  | `shift + c`          | **Clear** current path (reset vertices and history)            |
+  | `shift + u`          | **Undo** last edit in path history                             |
+  | `shift + r`          | **Redo** last undone edit in path history                      |
+  | `shift + a`          | **AddPOINT**: duplicate the selected point                     |
+  | `shift + d`          | **DelPOINT**: delete the selected point with smart merge rules |
+  | `shift + q`          | **QuadToCubic**: convert a quadratic point to cubic (`C` type) |
 
 ### POLYGON
 
@@ -143,11 +143,11 @@ shortcut.
   - Press `Alt + S` to insert a default 20-sided polygon of radius 50 at canvas center.  
 
 - **Parameters**:  
-  | Parameter    | Type     | Default       | Description                             |
-  |--------------|----------|---------------|-----------------------------------------|
-  | `sides`      | Integer  | `20`          | Number of edges                         |
-  | `centerX,Y`  | Number   | `0, 0`        | Coordinates of polygon center           |
-  | `radius`     | Number   | `50`          | Distance from center to each vertex     | 
+  | Parameter    | Type     | Default       | Description                                 |
+  |--------------|----------|---------------|---------------------------------------------|
+  | `sides`      | Integer  | `20`          | Number of edges                             |
+  | `centerX,Y`  | Number   | `0, 0`        | Coordinates of polygon center               |
+  | `radius`     | Number   | `50`          | Distance from center to each vertex         |
 
 - **Example**:  
   ```js
