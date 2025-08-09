@@ -198,10 +198,4 @@ Notes:
 
 ---
 
-If you want, I can also:
 
-* produce a ready-to-paste `README.md` file (downloadable),
-* extract selected code snippets from the repository and embed them into the markdown,
-* create a translated Italian ↔ English toggle file.
-
-Tell me which of these extra actions you want next.
