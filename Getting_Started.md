@@ -138,7 +138,7 @@ The `POLYGON(sides, [centerX, centerY], radius)` helper creates regular polygons
 shortcut.
 
 - **Activate**:  
-  - Press `Alt + S` to insert a default 10-sided polygon of radius 20 centered at the 30.30 canvas position. 
+  - Press `Alt + S` to insert a default 10-sided polygon of radius 20 centered at the 30, 30 canvas position. 
 
 - **Parameters**:  
   | Parameter    | Type     | Default       | Description                                 |
