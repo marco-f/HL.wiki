@@ -59,6 +59,7 @@ Parses G-Code into 3D geometry (`LineSegments`) and colors by laser power. Suppo
 Manages connect/disconnect, reads serial data, parses `ok`/`error`/`alarm` messages, retries timed-out lines, and streams with a configurable buffer limit.
 
 ## Keyboard Jogging
+````markdown
 Supports both GRBL `$J=` real-time jog and fallback `G1` incremental moves.
 
 | Key         | Axis / Action  | Step Size (default) | Modifiers                                  |
@@ -70,6 +71,8 @@ Supports both GRBL `$J=` real-time jog and fallback `G1` incremental moves.
 | PageUp      | Z+ (up)        | 1 mm                 | Shift = fast (10 mm), Alt = micro (0.1 mm)  |
 | PageDown    | Z− (down)      | 1 mm                 | Shift = fast (10 mm), Alt = micro (0.1 mm)  |
 | Space       | Stop motion    | —                    | —                                           |
+````
+---
 
 ## UI: state, progress and panels
 Three panels: connection/GRBL controls, 3D view, and status/time display. Progress tracked via sent/total lines.
