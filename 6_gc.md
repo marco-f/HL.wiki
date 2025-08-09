@@ -62,8 +62,8 @@ Manages connect/disconnect, reads serial data, parses `ok`/`error`/`alarm` messa
 ````markdown
 Supports both GRBL `$J=` real-time jog and fallback `G1` incremental moves.
 
-| Key         | Axis / Action  | Step Size (default) | Modifiers                                  |
-|-------------|----------------|---------------------|---------------------------------------------|
+| Key         | Axis / Action  | Step Size (default)  | Modifiers                                   |
+|-------------|----------------|----------------------|---------------------------------------------|
 | ArrowLeft   | X− (left)      | 1 mm                 | Shift = fast (10 mm), Alt = micro (0.1 mm)  |
 | ArrowRight  | X+ (right)     | 1 mm                 | Shift = fast (10 mm), Alt = micro (0.1 mm)  |
 | ArrowUp     | Y+ (forward)   | 1 mm                 | Shift = fast (10 mm), Alt = micro (0.1 mm)  |
