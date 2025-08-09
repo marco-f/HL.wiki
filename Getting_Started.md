@@ -123,7 +123,7 @@ The `POLYLINE()` command lets you draw point-to-point or curved paths using mous
 canvas.
 
 
-- **Editing Shortcuts** (after closing the path):  
+- **Editing Shortcuts**:  
   | Key       | Action                                                         |
   |-----------|----------------------------------------------------------------|
   | shift `e` | **Leave** interactive mode and auto-insert `addPOLYLINE()`     |
