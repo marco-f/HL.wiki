@@ -2,7 +2,7 @@
 # HobbyLaser Cheat Sheet
 
 ---
-
+````markdown
 ## General Shortcuts
 
 | Shortcut          | Action                                      |
@@ -170,7 +170,7 @@ IMAGE(100, 0, 10, 10, 0, '').vector(40)
 Returns paths accessible as `PV['p_<n>']`.
 
 ---
-
+````
 ## Run Script
 
 - Press `Ctrl + Enter` to execute all code in the scripting panel and render.
