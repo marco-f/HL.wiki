@@ -32,10 +32,10 @@ HobbyLaser is designed for:
 
 Check out these sections to begin:
 
-- [Installation_Guide](./Installation_Guide)
-- [Drawing_Interface](./Drawing_Interface)
-- [Getting_Started](./Getting_Started)
-- [Gcode_Generation](./Gcode_Generation)
+- [1_Installation_Guide](./1_Installation_Guide)
+- [2_Drawing_Interface](./2_Drawing_Interface)
+- [3_Getting_Started](./3_Getting_Started)
+- [4_Gcode_Generation](./4_Gcode_Generation)
 - [Cheat_Sheet](./Cheat_Sheet)
 
 ---
