@@ -144,7 +144,7 @@ shortcut.
   | Parameter    | Type     | Default       | Description                                 |
   |--------------|----------|---------------|---------------------------------------------|
   | `sides`      | Integer  | `20`          | Number of edges                             |
-  | `centerX,Y`  | Number   | `20, 20`        | Coordinates of polygon center               |
+  | `centerX,Y`  | Number   | `20, 20`      | Coordinates of polygon center               |
   | `radius`     | Number   | `20`          | Distance from center to each vertex         |
 
 - **Example**:  
