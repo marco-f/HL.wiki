@@ -315,7 +315,7 @@ After applying filters or vectorizing, press **Ctrl + Enter** (⌘+Enter) to exe
 
 ```js
 // Full workflow:
-IMAGE(200, 0, 0, 0, '').vector(40).gcode()
+IMAGE(200, 0, 0, 0, '').vector(40).nc
 ```
 
 > Note:  For a quicker learning curve, see the Examples section of the Cheat Sheet..
