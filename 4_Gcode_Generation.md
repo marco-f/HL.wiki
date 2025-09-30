@@ -160,7 +160,6 @@ Use conservative step sizes, avoid very high feed rates, and provide UI toggles 
 - Allow dynamic `BUFFER_LIMIT` discovery by probing device behavior in a short startup routine.
 
 ## Appendix: key code pointers in the repo
-- `obj2gc()` — orchestrator that calls `svg2gc()` and `img2gc()`.
 - `svg2gc()` — SVG vectorization and G-Code generation.
 - `img2gc()` — rasterization path generator.
 - `sendGCODE(data)` — sets preview, optionally downloads file, and triggers `streamGCodeBuffered()`.
