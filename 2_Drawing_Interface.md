@@ -96,19 +96,19 @@ This page documents the functional areas of the **HobbyLaser** web app user inte
 
 - Modal window for G-code configuration.
 - Modes:
-  - **Cutter**
-  - **Engrave**
+  - **cutter**
+  - **infill**
+  - **image**
 - Configurable parameters:
   - Power (min/max)
   - Travel/engraving speed
   - Number of passes
+  - number of lines per mm
   - Z offset
-  - Raster engraving options
-  - Output file name
+  - air assist
+  - jerk (acceleration)
 - Buttons:
   - `Create`: generates G-code preview.
-  - `Download`: saves file.
-  - Extra options: Air Assist.
 
 ---
 
@@ -121,10 +121,26 @@ This page documents the functional areas of the **HobbyLaser** web app user inte
 
 - Dedicated to CNC/laser machine control.
 - All buttons and shortcuts are initially disabled.
-- On `Connect`:
+- On `connect`:
   - The browser requests access to the **serial port** (Web Serial API).
   - **User confirmation is required**.
   - Once connected, all motion controls become active.
+- On `stop`:
+ - Emergency stop
+- On `stop`:
+ - Emergency stop
+- On `send ...`:
+ - Sending gcode to the controller
+- On `pause`:
+ - Pauses the running job
+- On `resume`:
+ - Resume sending
+- `Input area`:
+ - Allows sending single commands to GRBL
+- Displays real-time **status updates from the GRBL controller**:
+  - States: `Idle`, `Run`, `Hold`, etc.
+  - Executed commands.
+  - **Estimated job duration**.
 - The `GRBL Settings` button:
   - Opens a modal window with editable parameters (e.g. `$100`, `$110`, etc.).
   - On second click, the changes are sent to the controller.
@@ -144,11 +160,10 @@ This page documents the functional areas of the **HobbyLaser** web app user inte
 
 ### 🔹 Right Panel – GRBL Status
 
-- Displays real-time **status updates from the GRBL controller**:
-  - States: `Idle`, `Run`, `Hold`, etc.
-  - Executed commands.
+- Displays:
+  - HobbyLASER allows the generation of multiple gcode files, creates a list of entries (one for each element for which we have generated the gcode) with a name and three buttons 'preview', 'download', 'delete'.
   - **Estimated job duration**.
-
+The buttons for print queues and the 'bounding-box' display are hidden by default (recommended use for PWA), to display them 'ctrl + X'
 ---
 
 ### Available Controls
