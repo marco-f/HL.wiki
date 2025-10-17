@@ -285,7 +285,7 @@ After importing, `img` supports these chainable methods within the script:
 | `img.vector(level)`   | Binarize image at level `0–255`.           | `img.vector(35)` |
 | `img.dit(method)`     | Apply dithering (`'floyd atkinson'`).      | `img.dit()`      |
 | `img.half(method)`    | Apply haltone mode.                        | `img.half()`     |
-| `img.cutter(method)`  | Crop to draggable and resizable rectangle. | `img.cutter()`     |
+| `img.cutter(method)`  | Crop to draggable and resizable rectangle. | `img.cutter()`   |
 
 Chaining example:
 
@@ -313,6 +313,10 @@ IMAGE(size=100, gamma=0, x=10, y=10, rot=0, flip='').vector(40)
 
 After applying filters or vectorizing, press **Ctrl + Enter** (⌘+Enter) to execute the script. All operations are run in sequence, and the final image or paths are rendered on the canvas.
 
+## GCode generator
+
+The ".nc" suffix allows access to the gcode settings and generation window, this suffix is ​​automatically removed from the editor
+
 ```js
 // Full workflow:
 IMAGE(200, 0, 0, 0, '').vector(40).nc
@@ -323,3 +327,6 @@ IMAGE(200, 0, 0, 0, '').vector(40).nc
 
 ```
 ```
+
+
+
