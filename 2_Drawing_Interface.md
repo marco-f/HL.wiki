@@ -126,21 +126,19 @@ This page documents the functional areas of the **HobbyLaser** web app user inte
   - **User confirmation is required**.
   - Once connected, all motion controls become active.
 - On `stop`:
- - Emergency stop
-- On `stop`:
- - Emergency stop
+  - Emergency stop.
 - On `send ...`:
- - Sending gcode to the controller
+  - Sending gcode to the controller.
 - On `pause`:
- - Pauses the running job
+  - Pauses the running job
 - On `resume`:
- - Resume sending
+  - Resume sending.
 - `Input area`:
- - Allows sending single commands to GRBL
-- Displays real-time **status updates from the GRBL controller**:
-  - States: `Idle`, `Run`, `Hold`, etc.
-  - Executed commands.
-  - **Estimated job duration**.
+  - Allows sending single commands to GRBL
+  - Displays real-time **status updates from the GRBL controller**:
+    - States: `Idle`, `Run`, `Hold`, etc.
+    - Executed commands.
+    - **Estimated job duration**.
 - The `GRBL Settings` button:
   - Opens a modal window with editable parameters (e.g. `$100`, `$110`, etc.).
   - On second click, the changes are sent to the controller.
