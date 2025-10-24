@@ -161,7 +161,7 @@ This page documents the functional areas of the **HobbyLaser** web app user inte
 - Displays:
   - HobbyLASER allows the generation of multiple gcode files, creates a list of entries (one for each element for which we have generated the gcode) with a name and three buttons 'preview', 'download', 'delete'.
   - **Estimated job duration**.
-  - The buttons for print queues and the 'bounding-box' display are hidden by default (recommended use for PWA), to display them 'ctrl + X'
+
 ---
 
 ### Available Controls
