@@ -470,7 +470,6 @@ function gridModule(path, rows, cols, spacingX, spacingY) {
 
 // Usage example:
 gridModule(baseShape, 5, 4, 20, 20)
-
 ```
 
 ---
@@ -501,6 +500,7 @@ function circularModule(path, radius, count) {
 
 // Usage example:
 circularModule(baseShape, 40, 10)
+```
 ---
 
 ---
