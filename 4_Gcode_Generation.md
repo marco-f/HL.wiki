@@ -1,4 +1,4 @@
-# HobbyLaser — G-Code Generation & Streaming (English)
+# HobbyLaser — G-Code Generation & Streaming
 
 ## Overview
 This document describes the full workflow implemented in the repository: **SVG / image → G-Code generation → settings window → 3 panes UI** (connection & GRBL settings, 3D view using three.js, status & timing). It covers generation, preview, streaming to a controller using the Chrome Web Serial API, and keyboard jogging.
