@@ -504,7 +504,7 @@ circularModule(baseShape, 40, 10)
 ---
 
 ---
-# HobbyLaser Cheat Sheet — G-Code Generation & Streaming
+# G-Code Generation & Streaming
 
 ## Workflow Overview
 **SVG / Image → G-Code → Preview → Streaming → 3D Visualization**
