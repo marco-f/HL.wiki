@@ -501,3 +501,75 @@ function circularModule(path, radius, count) {
 
 // Usage example:
 circularModule(baseShape, 40, 10)
+---
+
+---
+# HobbyLaser Cheat Sheet — G-Code Generation & Streaming
+
+## Workflow Overview
+**SVG / Image → G-Code → Preview → Streaming → 3D Visualization**
+
+1. Load SVG or raster image into the web UI.
+2. Open **GCODE GENERATOR** settings (`cutter`, `engrave`, `image`) and configure parameters: power, speed, passes, resolution, Z height, air assist, filename.
+3. Press `create` → `obj2gc()` dispatches to `svg2gc()` or `img2gc()`.
+4. Preview generated G-Code and optionally download `.gcode`.
+5. Connect to GRBL-compatible controller via Chrome Web Serial API.
+6. Stream G-Code with buffer management, ACK handling, retries, and live 3D preview.
+
+---
+
+## G-Code Generation
+
+### SVG → Vector (`svg2gc`)
+- Converts SVG paths to point arrays.
+- Handles contour/fill/infill paths.
+- Output: `G0` rapid moves, `G1` cuts/engraves, `M3/M5` laser on/off.
+- Supports boolean operations via Clipper.js.
+
+### Image → Raster (`img2gc`)
+- Reads pixel brightness → laser power mapping.
+- Generates scan lines, supports multiple passes and resolution (`rowsPerMM`).
+
+### Preamble / Postamble
+- Includes units (`G21`), absolute coordinates (`G90`), timestamp, air assist (`M8`) and safe return (`M2` or custom).
+
+### Line formatting
+- Optional line numbering (`N<number>`) and checksum (`*<checksum>`).
+- Helpers: `formatGcodeLine(line, n)`, `checksum(line)`.
+
+---
+
+## 3D Visualization (three.js)
+- Converts G-Code → `LineSegments`.
+- Colors segments by laser power or modal state.
+- Supports live incremental reconstruction during streaming.
+
+---
+
+## Serial Streaming (Chrome Web Serial API)
+- Connect / Disconnect: `connectSerial()`, `disconnectSerial()`.
+- `readSerialData()`: handles `ok`, `error:`, `alarm:`, `echo:`.
+- `sendWithRetry(line)`: sends G-Code line, waits ACK, retries if timeout.
+- `streamGCodeBuffered()`: manages buffer, sends lines respecting `BUFFER_LIMIT`.
+- `sendToGRBL(command)`: single-command overrides (`$H`, `$X`, jogging).
+
+---
+
+## Keyboard Jogging
+
+### Real-time `$J=` (GRBL 1.1+)
+| Key        | Axis / Action | Step | Modifiers |
+|------------|---------------|------|-----------|
+| ArrowLeft  | X−             | 1 mm  | Shift=10mm, Alt=0.1mm |
+| ArrowRight | X+             | 1 mm  | Shift=10mm, Alt=0.1mm |
+| ArrowUp    | Y+             | 1 mm  | Shift=10mm, Alt=0.1mm |
+| ArrowDown  | Y−             | 1 mm  | Shift=10mm, Alt=0.1mm |
+| PageUp     | Z+             | 1 mm  | Shift=10mm, Alt=0.1mm |
+| PageDown   | Z−             | 1 mm  | Shift=10mm, Alt=0.1mm |
+| Space      | Stop motion    | —    | — |
+
+**JS example:**
+```js
+const jogCmd = "$J=G91 X1 F200\n";
+await writer.write(encoder.encode(jogCmd));
+```
