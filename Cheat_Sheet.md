@@ -296,6 +296,39 @@ The **TEXT** tool enables the creation of vector-based text using preloaded font
 - **HobbyLASER** natively supports vector SVG path creation and manipulation, and allows importing SVG files (absolute path only) and `DXF` files.
 - Use **`Ctrl + Enter`** to render the text on the canvas.
 
+## Path Transformations and Boolean Operations
+
+Vector paths generated from **POLYLINE**, **POLYGON**, or vectorized images can be transformed and combined using **Clipper.js**.
+
+### Available Transformations
+
+| Transformation | Description |
+|----------------|------------|
+| `translate(dx, dy)` | Moves the path along X and Y axes |
+| `rotate(angle)` | Rotates the path around the bounding box center |
+| `mirror('x'|'y')` | Mirrors the path along the X or Y axis |
+| `skew('X'|'Y', angle)` | Skews the path along X or Y axis |
+| `scale(scaleX, scaleY)` | Scales the path proportionally |
+| `resize(width, height)` | Resizes the path to specific dimensions |
+| `offset(distance, square)` | Creates an offset (buffer) of the path; `square=true` produces square corners |
+| `tab(gapWidth, numTabs)` | Adds notches along the path for tabs or connectors |
+
+---
+
+### Boolean Operations
+
+| Operation     | Function | Description |
+|---------------|----------|------------|
+| Union          | `union(path1, path2, …)` | Combines all paths into one |
+| Difference     | `difference(path1, path2, …)` | Subtracts subsequent paths from the first path |
+| Intersection   | `intersection(path1, path2, …)` | Keeps only the overlapping areas of paths |
+| XOR            | `xor(path1, path2, …)` | Keeps only non-overlapping areas of paths |
+
+#### Alignment / Centering
+
+```js
+var aligned = center(pathA, pathB); // centers pathA relative to pathB
+These functions allow advanced design workflows for cutting and engraving, comb
 
 
 # EXAMPLE:️ Involute Gear, Star, and Path Modules
