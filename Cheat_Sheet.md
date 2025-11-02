@@ -332,7 +332,7 @@ Vector paths generated from **POLYLINE**, **POLYGON**, or vectorized images can 
 ```js
 var aligned = center(pathA, pathB); // centers pathA relative to pathB
 These functions allow advanced design workflows for cutting and engraving, combining geometric transformations, tabs, and boolean operations directly on vector paths.
-
+```
 
 
 # EXAMPLE:️ Involute Gear, Star, and Path Modules
