@@ -446,22 +446,22 @@ gridModule(baseShape);
 const baseShape = POLYLINE('M 15 10 L 30 10 L 30 25 L 15 25 L 15 10 Z');
 
 function circularModule(path, radius, count) {
-    let svgOutput = '';
     const centerX = 30;
     const centerY = 30;
+    const modules = [];
 
     for (let i = 0; i < count; i++) {
         const angle = (2 * Math.PI / count) * i;
         const x = centerX + radius * Math.cos(angle);
         const y = centerY + radius * Math.sin(angle);
 
-        const placed = use(path)
-            .translate(x, y);
-        svgOutput += SVG(placed);
+        // crea una copia traslata del path
+        const placed = use(path).translate(x, y);
+        modules.push(placed);
     }
 
-    return svgOutput;
+    return union.apply(null, modules);
 }
 
 // Usage example:
-circularModule(baseShape, 20, 20);
+circularModule(baseShape, 40, 10)
