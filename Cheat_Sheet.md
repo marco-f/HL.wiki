@@ -413,28 +413,27 @@ star(5, 20, 10);
 // Base polyline definition
 const baseShape = POLYLINE('M 15 10 L 30 10 L 30 25 L 15 25 L 15 10 Z');
 
-// Grid parameters
-const columns   = 5;
-const rows      = 3;
-const spacingX  = 15;
-const spacingY  = 15;
+function gridModule(path, rows, cols, spacingX, spacingY) {
+    const modules = [];
 
-function gridModule(path) {
-    let svgOutput = '';
+    for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+            const offsetX = col * spacingX;
+            const offsetY = row * spacingY;
 
-    for (let col = 0; col < columns; col++) {
-        for (let row = 0; row < rows; row++) {
-            const placed = use(path)
-                .translate(spacingX * col, spacingY * row);
-            svgOutput += SVG(placed);
+            // crea una copia traslata del path
+            const placed = use(path).translate(offsetX, offsetY);
+            modules.push(placed);
         }
     }
 
-    return svgOutput;
+    // unisci tutti i moduli
+    return union.apply(null, modules);
 }
 
 // Usage example:
-gridModule(baseShape);
+gridModule(baseShape, 5, 4, 20, 20)
+
 ```
 
 ---
