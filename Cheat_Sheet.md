@@ -296,6 +296,9 @@ The **TEXT** tool enables the creation of vector-based text using preloaded font
 - **HobbyLASER** natively supports vector SVG path creation and manipulation, and allows importing SVG files (absolute path only) and `DXF` files.
 - Use **`Ctrl + Enter`** to render the text on the canvas.
 
+
+
+
 ## Path Transformations and Boolean Operations
 
 Vector paths generated from **POLYLINE**, **POLYGON**, or vectorized images can be transformed and combined using **Clipper.js**.
@@ -328,7 +331,8 @@ Vector paths generated from **POLYLINE**, **POLYGON**, or vectorized images can 
 
 ```js
 var aligned = center(pathA, pathB); // centers pathA relative to pathB
-These functions allow advanced design workflows for cutting and engraving, comb
+These functions allow advanced design workflows for cutting and engraving, combining geometric transformations, tabs, and boolean operations directly on vector paths.
+
 
 
 # EXAMPLE:️ Involute Gear, Star, and Path Modules
