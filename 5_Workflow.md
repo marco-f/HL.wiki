@@ -59,24 +59,93 @@ If the browser is not **Google Chrome Desktop**, a compatibility message will ap
 
 ## 4. Creating and Editing Objects
 
+This section describes the available object creation and manipulation tools integrated in the HobbyLaser app.
+
+---
+
 ### ✏️ Vector Drawing
-Use `addPOLYLINE()` to draw paths directly on the canvas.
 
-#### Keyboard Shortcuts
-| Key | Action |
-|-----|---------|
-| **Shift + E** | Exit drawing mode |
-| **Shift + C** | Clear current path |
-| **Shift + U / R** | Undo / Redo |
-| **Shift + A / D** | Add / Delete point |
+HobbyLaser provides a native **vector design environment** built on `fabric.js`.  
+You can draw paths and shapes directly on the canvas using dedicated commands or the script editor.
+
+#### `addPOLYLINE()`
+Creates open or closed polyline paths point-by-point.  
+While active, the mouse and keyboard become drawing tools for precise node placement.
+
+**Workflow:**
+1. Activate polyline mode → `addPOLYLINE()`
+2. Click to place vertices; press **Shift + C** to clear or **Shift + E** to exit.
+3. The resulting path can be converted into a G-code outline.
+
+**Shortcuts:**
+| Keys | Action |
+|------|---------|
+| **Shift + A / D** | Add / Delete selected point |
+| **Shift + U / R** | Undo / Redo point operations |
 | **Shift + Q** | Convert quadratic to cubic curve |
+| **Esc** | Cancel drawing |
+| **Shift + E** | End drawing mode and save |
 
-### 🧩 Import
-Supports **SVG, DXF, PNG, JPG** file types.
+---
 
-### ⚙️ Manipulation
-Scale, rotate, align, and group objects using fabric.js features.  
-Rulers display coordinates dynamically.
+#### `addPOLYGON()`
+Creates **regular polygons** (triangles, pentagons, gears, etc.) by specifying segment count, center, and radius.  
+Useful for generating calibration shapes, engraving outlines, or structured templates.
+
+**Example:**
+```js
+POLYGON(6, 50, 50, 25)   // Hexagon with center at (50,50) and radius 25 mm
+```
+The resulting object is fully editable and can be scaled or combined with other shapes before conversion to G-code.
+
+---
+
+#### `addTEXT()`
+Allows text insertion using any installed vector font.  
+Text objects are converted into vector outlines compatible with cutting or engraving modes.
+
+**Features:**
+- Supports system or embedded fonts (`Roboto`, `Matrix`, etc.)
+- Adjustable **font size**, **position**, and **rotation**
+- Can be grouped with other paths for composite engraving
+
+**Example:**
+```js
+TEXT("HobbyLaser", 20, 40, {font: "Roboto-Black", size: 12})
+```
+
+---
+
+### 🖼️ Image Import and Processing
+
+The app supports raster image workflows for **engraving or tracing**.
+
+#### Importing
+- Drag & drop an image file (PNG, JPG, BMP)  
+- Or use the dedicated import function to load via the file input
+
+#### Converting to Vector
+Images can be converted into vector paths using **potrace.js**, producing curves suitable for cutting or outline engraving.
+
+#### Raster Engraving
+When using **image mode** in the G-code generator:
+- Each pixel is translated into laser power modulation (PWM)
+- Adjustable density via `rowsPerMM`
+- Supports grayscale and dithered engraving
+
+---
+
+### ⚙️ Manipulation and Editing
+
+All created or imported objects can be manipulated on the canvas:
+- **Move, rotate, scale, align** multiple elements
+- **Group / ungroup** for combined operations
+- **Snap-to-grid** ensures millimeter-accurate placement
+- Dynamic rulers update coordinate feedback in real time
+
+---
+
+> 💡 **Tip:** Combine vector paths, polygons, text, and raster images within the same workspace before generating a unified G-code output.
 
 ---
 
